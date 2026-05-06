@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevSnap — Beautiful Screenshots for Developers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" href="#hero">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="4" stroke="#58a6ff" stroke-width="1.5"/><circle cx="10" cy="10" r="3" fill="#58a6ff"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2" stroke="#58a6ff" stroke-width="1.5" stroke-linecap="round"/></svg>
+    dev<span class="dot">snap</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#" onclick="toast('Docs coming soon!')">Docs</a></li>
+    <li><a href="#" onclick="toast('Changelog coming soon!')">Changelog</a></li>
+  </ul>
+  <a class="nav-cta" href="#pricing">Get Started</a>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">✦ Now in public beta — free forever</div>
+    <h1>Screenshots that<br><em>actually</em> look good.</h1>
+    <p class="hero-sub">
+      Wrap your code, terminal output, or browser in a beautiful frame — in <code>one&nbsp;click</code>.<br>
+      No Figma. No Photoshop. Just DevSnap.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#pricing" onclick="toast('Welcome to DevSnap! 🎉')">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 10l4-4 3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Start for Free
+      </a>
+      <a class="btn-ghost" href="#features">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        See Features
+      </a>
+    </div>
+
+    <!-- MOCK SCREENSHOT -->
+    <div class="hero-screenshot">
+      <div class="screenshot-chrome">
+        <div class="chrome-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="chrome-title">utils/fetchUser.ts — DevSnap Preview</div>
+      </div>
+      <div class="screenshot-body">
+        <div class="line-nums">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14</div>
+        <div class="code-content">
+          <span class="kw">import</span> <span class="fn">axios</span> <span class="kw">from</span> <span class="str">'axios'</span><br>
+          <span class="kw">import</span> { <span class="var">User</span> } <span class="kw">from</span> <span class="str">'../types'</span><br>
+          <br>
+          <span class="cm">// Fetch a single user by ID with error handling</span><br>
+          <span class="kw">export async function</span> <span class="fn">fetchUser</span>(<span class="var">id</span>: <span class="fn">string</span>): <span class="fn">Promise</span>&lt;<span class="var">User</span>&gt; {<br>
+          &nbsp;&nbsp;<span class="kw">try</span> {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">const</span> { <span class="var">data</span> } = <span class="kw">await</span> <span class="fn">axios</span>.<span class="fn">get</span>(<span class="str">`/api/users/<span class="var">${id}</span>`</span>)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="var">data</span><br>
+          &nbsp;&nbsp;} <span class="kw">catch</span> (<span class="var">err</span>) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">console</span>.<span class="fn">error</span>(<span class="str">'Failed to fetch user:'</span>, <span class="var">err</span>)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">throw</span> <span class="kw">new</span> <span class="fn">Error</span>(<span class="str">'User not found'</span>)<br>
+          &nbsp;&nbsp;}<br>
+          }<br>
+        </div>
+      </div>
+      <div class="screenshot-footer">
+        <div class="snap-overlay">
+          <div class="snap-icon">📸</div>
+          <div class="snap-text">
+            <strong>DevSnap ready</strong>
+            <span>fetchUser.ts · TypeScript · VS Code Dark+</span>
+          </div>
+          <button class="snap-btn" onclick="toast('Screenshot copied to clipboard! ✨')">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section id="features">
+  <div class="section-inner">
+    <div class="section-label center-text">// Features</div>
+    <div class="section-title center-text">Everything you need,<br>nothing you don't.</div>
+    <p class="section-sub center-text">Built for devs who care about their craft — whether sharing on Twitter, in a PR, or a blog post.</p>
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>One-click Beautify</h3>
+        <p>Paste code or drag a screenshot. DevSnap automatically detects language, applies syntax highlighting, and wraps it in a polished frame you'd actually want to share.</p>
+        <span class="feature-tag">✦ Instant</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Browser Extension</h3>
+        <p>Capture any browser tab, DevTools panel, or terminal with a single keyboard shortcut. No switching apps, no losing context — just <code class="inline-code">⌘ + Shift + S</code>.</p>
+        <span class="feature-tag">✦ Keyboard-first</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🖼️</div>
+        <h3>Custom Backgrounds</h3>
+        <p>Choose from 40+ curated gradients, upload your own texture, or match your brand palette. Export as PNG, SVG, or copy directly to clipboard in one keystroke.</p>
+        <span class="feature-tag">✦ 40+ themes</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section id="pricing">
+  <div class="section-inner">
+    <div class="section-label center-text">// Pricing</div>
+    <div class="section-title center-text">Simple, transparent pricing.</div>
+    <p class="section-sub center-text">Start free. Upgrade when you're ready. No surprise fees, no credit card required to try.</p>
+    <div class="pricing-grid">
+
+      <!-- FREE -->
+      <div class="plan">
+        <div class="plan-name">FREE</div>
+        <div class="plan-price"><span class="amount">$0</span><span class="per">/month</span></div>
+        <div class="plan-desc">Perfect for personal projects and the occasional share.</div>
+        <ul class="plan-features">
+          <li>20 exports / month</li>
+          <li>10 built-in themes</li>
+          <li>PNG export</li>
+          <li>Browser extension</li>
+          <li class="off">Custom backgrounds</li>
+          <li class="off">SVG & 4K export</li>
+          <li class="off">Team workspace</li>
+          <li class="off">API access</li>
+        </ul>
+        <button class="plan-btn ghost" onclick="toast('Welcome! No credit card needed. 🎉')">Get Started Free</button>
+      </div>
+
+      <!-- PRO -->
+      <div class="plan featured">
+        <div class="plan-name">PRO</div>
+        <div class="plan-price"><span class="amount">$9</span><span class="per">/month</span></div>
+        <div class="plan-desc">For developers who ship and share regularly.</div>
+        <ul class="plan-features">
+          <li>Unlimited exports</li>
+          <li>40+ themes + custom backgrounds</li>
+          <li>PNG, SVG & 4K export</li>
+          <li>Browser extension</li>
+          <li>Custom watermark / brand kit</li>
+          <li>Priority support</li>
+          <li class="off">Team workspace</li>
+          <li class="off">API access</li>
+        </ul>
+        <button class="plan-btn solid" onclick="toast('Redirecting to checkout... 💳')">Upgrade to Pro</button>
+      </div>
+
+      <!-- TEAM -->
+      <div class="plan">
+        <div class="plan-name">TEAM</div>
+        <div class="plan-price"><span class="amount">$29</span><span class="per">/month</span></div>
+        <div class="plan-desc">For teams who care about consistent, on-brand visuals.</div>
+        <ul class="plan-features">
+          <li>Everything in Pro</li>
+          <li>Up to 15 seats</li>
+          <li>Shared brand kit & themes</li>
+          <li>Team asset library</li>
+          <li>API access (10k req/mo)</li>
+          <li>SSO / SAML login</li>
+          <li>Audit logs</li>
+          <li>Dedicated support</li>
+        </ul>
+        <button class="plan-btn ghost" onclick="toast('Sales team will reach out! 👋')">Contact Sales</button>
+      </div>
+
+    </div>
+    <p class="section-note">
+      Need a team plan? <a class="link-accent" href="#" onclick="toast('Sales team will reach out!')">Contact us →</a>
+    </p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand footer-col">
+      <a class="nav-logo footer-logo" href="#hero">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="4" stroke="#58a6ff" stroke-width="1.5"/><circle cx="10" cy="10" r="3" fill="#58a6ff"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2" stroke="#58a6ff" stroke-width="1.5" stroke-linecap="round"/></svg>
+        dev<span class="dot">snap</span>
+      </a>
+      <p>Beautiful screenshots for developers. Built with love by devs, for devs.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#" onclick="toast('Changelog coming soon!')">Changelog</a></li>
+        <li><a href="#" onclick="toast('Roadmap coming soon!')">Roadmap</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Developers</h4>
+      <ul>
+        <li><a href="#" onclick="toast('Docs coming soon!')">Documentation</a></li>
+        <li><a href="#" onclick="toast('API reference coming soon!')">API Reference</a></li>
+        <li><a href="#" onclick="toast('GitHub repo coming soon!')">GitHub</a></li>
+        <li><a href="#" onclick="toast('CLI tool coming soon!')">CLI Tool</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#" onclick="toast('About page coming soon!')">About</a></li>
+        <li><a href="#" onclick="toast('Blog coming soon!')">Blog</a></li>
+        <li><a href="#" onclick="toast('Privacy policy coming soon!')">Privacy</a></li>
+        <li><a href="#" onclick="toast('Terms coming soon!')">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 DevSnap. All rights reserved.</p>
+    <div class="footer-badge">
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="4" stroke="#58a6ff" stroke-width="1.5"/><circle cx="10" cy="10" r="3" fill="#58a6ff"/></svg>
+      devsnap.sh
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast"></div>
+<script src="script.js" defer></script>
+</body>
+</html>
